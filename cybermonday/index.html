@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Monday · THISGEN LOWCOST 24h · 500 vagas fundador</title>
-<meta name="description" content="Treina 24 horas por dia na nova THISGEN LOWCOST em Travanca, Amarante. 18,75€/mês (pagamento único de 250€: 225€ por 12 meses + 25€ seguro anual). Só 500 vagas: abre no Cyber Monday e fecha quando esgotar.">
+<meta name="description" content="Treina 24 horas por dia na nova THISGEN LOWCOST em Travanca, Amarante. 18,75€/mês (pagamento único anual de 250€: 225€ por 12 meses + 25€ seguro anual). Só 500 vagas: abre no Cyber Monday e fecha quando esgotar.">
 <meta property="og:title" content="THISGEN LOWCOST 24h · Cyber Monday · 500 vagas fundador">
-<meta property="og:description" content="18,75€/mês · pagamento único 250€ (225€ + 25€ seguro). Preço fundador bloqueado. Só 500 vagas.">
+<meta property="og:description" content="18,75€/mês · pagamento único anual 250€ (225€ + 25€ seguro). Preço fundador bloqueado. Só 500 vagas.">
 <meta property="og:image" content="https://www.thisgen.net/img/og-thisgen.jpg">
 <meta property="og:url" content="https://www.thisgen.net/cybermonday/">
 <link rel="canonical" href="https://www.thisgen.net/cybermonday/">
@@ -105,7 +105,8 @@ details[open] summary:after{content:"–"}
 details p{margin-top:10px;color:#3b3b40}
 footer{padding:34px 0 120px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
 footer a{color:#fff}
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transition:opacity .2s,transform .2s}
+.sticky-cta.off{opacity:0;transform:translateY(120%);pointer-events:none}
 .sticky-cta .btn{width:100%}
 @media(max-width:860px){.hero .grid{grid-template-columns:1fr}.hero-img{aspect-ratio:16/9}.stats{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}.sticky-cta{display:block}section{padding:56px 0}}
 </style>
@@ -123,7 +124,7 @@ footer a{color:#fff}
       <div class="price">
         <div class="row">
           <div class="big">18,75€<small>/mês</small></div>
-          <div class="total">= 250€ pagamento único<small>225€ por 12 meses + 25€ seguro anual obrigatório</small></div>
+          <div class="total">= 250€ pagamento único anual<small>225€ por 12 meses + 25€ seguro anual obrigatório</small></div>
         </div>
         <p class="note">Menos de 0,69€ por dia, com o seguro incluído. Preço fundador bloqueado nas renovações.</p>
         <div class="vagas">
@@ -263,7 +264,7 @@ footer a{color:#fff}
     <p>Campanha válida de 30/11/2026 às 00:00 até esgotarem as 500 vagas, no máximo até 08/12/2026 às 23:59. Abertura da unidade prevista para a 2.ª quinzena de janeiro de 2027; os 12 meses contam a partir da abertura. 18,75€/mês corresponde a 225€ por 12 meses de acesso à sala de treino, pagos de uma vez, a que acresce o seguro desportivo anual de 25€ (total 250€). <a href="/privacidade.html">Política de Privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
   </div>
 </footer>
-<div class="sticky-cta"><a class="btn cta" href="#garantir" data-ev="cta">Garantir vaga · restam <span class="restam">500</span></a></div>
+<div class="sticky-cta off" id="sticky"><a class="btn cta" href="#garantir" data-ev="cta">Garantir vaga · restam <span class="restam">500</span></a></div>
 
 <script>
 (function(){
@@ -276,6 +277,9 @@ footer a{color:#fff}
     try{if(navigator.sendBeacon){navigator.sendBeacon(API,new Blob([b],{type:'text/plain'}));return}}catch(e){}
     fetch(API,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}}).catch(function(){})}
   ev('visita');
+  var hero=document.querySelector('.hero'),gar=document.getElementById('garantir'),stk=document.getElementById('sticky');
+  function stick(){var hb=hero.getBoundingClientRect().bottom,g=gar.getBoundingClientRect();stk.classList.toggle('off',hb>0||(g.top<innerHeight&&g.bottom>0))}
+  addEventListener('scroll',stick,{passive:true});stick();
   addEventListener('scroll',function(){var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>.5)ev('scroll50')},{passive:true});
   var precos=document.getElementById('aulas');
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)ev('precos')}).observe(precos)}
