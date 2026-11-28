@@ -222,7 +222,7 @@ footer a{color:#fff}
       </div>
 
       <div id="ck-antes" hidden>
-        <p style="color:#d9d9de">As vendas abrem <strong>segunda-feira, 30 de novembro, às 00:00</strong>. Entra na lista VIP: avisamos-te por email (ou WhatsApp, se não deixares email) no minuto em que abrirem, antes de anunciarmos ao público.</p>
+        <p style="color:#d9d9de">As vendas abrem <strong>segunda-feira, 30 de novembro, às 00:00</strong>. Entra na lista VIP: avisamos-te por SMS e email no minuto em que abrirem, antes de anunciarmos ao público.</p>
         <form class="vip" id="vip">
           <input type="text" name="nome" placeholder="Nome" autocomplete="name" required maxlength="80">
           <input type="tel" name="telemovel" placeholder="Telemóvel (9 dígitos)" autocomplete="tel" inputmode="tel" required>
@@ -328,7 +328,7 @@ footer a{color:#fff}
   btn.addEventListener('click',function(){if(!checkoutUrl)return;ev('checkout');setTimeout(function(){location.href=checkoutUrl},150)});
   document.getElementById('vip').addEventListener('submit',function(f){f.preventDefault();var fm=f.target,msg=document.getElementById('vip-msg');msg.className='msg';msg.textContent='A guardar…';
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'lead',sessao:SID,utm:UTM,nome:fm.nome.value,telemovel:fm.telemovel.value,email:fm.email.value||null,socio_atual:fm.socio.checked,consentimento:fm.consent.checked})})
-    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});msg.className='msg ok';msg.textContent='Estás na lista VIP ✅ Se deixaste email, vais receber a confirmação em poucos minutos (vê também o spam).';fm.reset()}else{msg.className='msg err';msg.textContent=j.erro||'Não foi possível guardar.'}})
+    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});msg.className='msg ok';msg.textContent='Estás na lista VIP ✅ Vais receber a confirmação em poucos minutos (se deixaste email, vê também o spam).';fm.reset()}else{msg.className='msg err';msg.textContent=j.erro||'Não foi possível guardar.'}})
     .catch(function(){msg.className='msg err';msg.textContent='Sem ligação. Tenta outra vez.'})});
 })();
 </script>
