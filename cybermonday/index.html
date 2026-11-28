@@ -283,7 +283,9 @@ footer a{color:#fff}
 (function(){
   var API='https://api-hub.thisgen.net/functions/v1/campanha-publica', C='cybermonday';
   var PIXEL='759039349872350', fbOn=false;
-  function loadPixel(){if(fbOn)return;fbOn=true;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');}
+  var gtmOn=false;function loadGTM(){if(gtmOn)return;gtmOn=true;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id=GTM-W2ZQN882';document.head.appendChild(g)}
+  function ga(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+  function loadPixel(){loadGTM();if(fbOn)return;fbOn=true;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');}
   function fb(ev,data){try{if(fbOn&&window.fbq)fbq('track',ev,data||{})}catch(e){}}
   var consent=null;try{consent=localStorage.getItem('tg_consent')}catch(e){}
   var cbox=document.getElementById('cookie');
@@ -297,7 +299,7 @@ footer a{color:#fff}
   function sid(){try{var s=localStorage.getItem('tg_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'');localStorage.setItem('tg_sid',s)}return s}catch(e){window.__sid=window.__sid||('s'+Date.now()+Math.random().toString(16).slice(2));return window.__sid}}
   function utm(){var q=new URLSearchParams(location.search),o={};['source','medium','campaign','content'].forEach(function(k){var v=q.get('utm_'+k);if(v)o[k]=v});try{if(Object.keys(o).length)sessionStorage.setItem('tg_utm',JSON.stringify(o));else o=JSON.parse(sessionStorage.getItem('tg_utm')||'{}')}catch(e){}if(!o.source&&document.referrer&&document.referrer.indexOf('thisgen.net')<0){try{o.source=new URL(document.referrer).hostname.replace('www.','')}catch(e){}}return o}
   var SID=sid(), UTM=utm(), enviados={};
-  function ev(n){if(enviados[n])return;enviados[n]=1;var FB={precos:['ViewContent',{content_name:'LOWCOST Fundador'}],cta:['AddToCart',{value:TOTAL,currency:'EUR'}],checkout:['InitiateCheckout',{value:TOTAL,currency:'EUR'}],lead:['Lead',{}]};if(FB[n])fb(FB[n][0],FB[n][1]);var b=JSON.stringify({c:C,evento:n,sessao:SID,utm:UTM,referrer:document.referrer||null,dispositivo:innerWidth<760?'telemovel':'computador'});
+  function ev(n){if(enviados[n])return;enviados[n]=1;var GA={precos:['view_item',{}],cta:['select_promotion',{promotion_name:'Cyber Monday'}],checkout:['begin_checkout',{currency:'EUR',value:TOTAL}],faq:['ver_faq',{}],scroll50:['scroll_50',{}]};if(GA[n])ga(GA[n][0],GA[n][1]);var FB={precos:['ViewContent',{content_name:'LOWCOST Fundador'}],cta:['AddToCart',{value:TOTAL,currency:'EUR'}],checkout:['InitiateCheckout',{value:TOTAL,currency:'EUR'}],lead:['Lead',{}]};if(FB[n])fb(FB[n][0],FB[n][1]);var b=JSON.stringify({c:C,evento:n,sessao:SID,utm:UTM,referrer:document.referrer||null,dispositivo:innerWidth<760?'telemovel':'computador'});
     try{if(navigator.sendBeacon){navigator.sendBeacon(API,new Blob([b],{type:'text/plain'}));return}}catch(e){}
     fetch(API,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}}).catch(function(){})}
   ev('visita');
@@ -328,7 +330,7 @@ footer a{color:#fff}
   btn.addEventListener('click',function(){if(!checkoutUrl)return;ev('checkout');setTimeout(function(){location.href=checkoutUrl},150)});
   document.getElementById('vip').addEventListener('submit',function(f){f.preventDefault();var fm=f.target,msg=document.getElementById('vip-msg');msg.className='msg';msg.textContent='A guardar…';
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'lead',sessao:SID,utm:UTM,nome:fm.nome.value,telemovel:fm.telemovel.value,email:fm.email.value||null,socio_atual:fm.socio.checked,consentimento:fm.consent.checked})})
-    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});msg.className='msg ok';msg.textContent='Estás na lista VIP ✅ Vais receber a confirmação em poucos minutos (se deixaste email, vê também o spam).';fm.reset()}else{msg.className='msg err';msg.textContent=j.erro||'Não foi possível guardar.'}})
+    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});ga('generate_lead',{lead_source:'lista_vip'});msg.className='msg ok';msg.textContent='Estás na lista VIP ✅ Vais receber a confirmação em poucos minutos (se deixaste email, vê também o spam).';fm.reset()}else{msg.className='msg err';msg.textContent=j.erro||'Não foi possível guardar.'}})
     .catch(function(){msg.className='msg err';msg.textContent='Sem ligação. Tenta outra vez.'})});
 })();
 </script>
