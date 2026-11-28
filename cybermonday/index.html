@@ -7,7 +7,7 @@
 <meta name="description" content="Ginásio 24 horas junto à THISGEN Caíde de Rei por 18,75€/mês (250€ pagamento único anual, seguro incluído). Vagas de fundador limitadas.">
 <meta property="og:title" content="THISGEN LOWCOST 24h · Cyber Monday · 500 vagas fundador">
 <meta property="og:description" content="18,75€/mês · pagamento único anual 250€ (225€ + 25€ seguro). Preço fundador bloqueado. Só 500 vagas.">
-<meta property="og:image" content="https://www.thisgen.net/img/cybermonday/criativos/og-cybermonday.jpg">
+<meta property="og:image" content="https://www.thisgen.net/cybermonday/criativos/og-cybermonday.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://www.thisgen.net/cybermonday/">
 <link rel="canonical" href="https://www.thisgen.net/cybermonday/">
@@ -293,7 +293,7 @@ footer a{color:#fff}
 
   var estado=null, checkoutUrl=null, TOTAL=250;
   function eur(v){return String(v)+'€'}
-  function precos(es){if(!es)return;var t=Number(es.total),b=t-25;TOTAL=t;var m={mes:es.mensal+'€',total:t+'€',total2:t+',00€',base:b+'€',base2:b+',00€',dia:(Math.ceil(t/365*100)/100).toFixed(2).replace('.',',')+'€'};document.querySelectorAll('[data-p]').forEach(function(x){var v=m[x.getAttribute('data-p')];if(v)x.textContent=v})}
+  function pintarPrecos(es){if(!es)return;var t=Number(es.total),b=t-25;TOTAL=t;var m={mes:es.mensal+'€',total:t+'€',total2:t+',00€',base:b+'€',base2:b+',00€',dia:(Math.ceil(t/365*100)/100).toFixed(2).replace('.',',')+'€'};document.querySelectorAll('[data-p]').forEach(function(x){var v=m[x.getAttribute('data-p')];if(v)x.textContent=v})}
   function sid(){try{var s=localStorage.getItem('tg_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'');localStorage.setItem('tg_sid',s)}return s}catch(e){window.__sid=window.__sid||('s'+Date.now()+Math.random().toString(16).slice(2));return window.__sid}}
   function utm(){var q=new URLSearchParams(location.search),o={};['source','medium','campaign','content'].forEach(function(k){var v=q.get('utm_'+k);if(v)o[k]=v});try{if(Object.keys(o).length)sessionStorage.setItem('tg_utm',JSON.stringify(o));else o=JSON.parse(sessionStorage.getItem('tg_utm')||'{}')}catch(e){}if(!o.source&&document.referrer&&document.referrer.indexOf('thisgen.net')<0){try{o.source=new URL(document.referrer).hostname.replace('www.','')}catch(e){}}return o}
   var SID=sid(), UTM=utm(), enviados={};
@@ -314,7 +314,7 @@ footer a{color:#fff}
     document.getElementById('tb-clock').textContent=(d?d+'d ':'')+pad(h)+':'+pad(m)+':'+pad(s);
     document.getElementById('tb-txt').textContent=estado.fase==='antes'?'CYBER MONDAY · as vendas abrem em':estado.fase==='aberta'?'VAGAS FUNDADOR · fecha em':'CAMPANHA terminada';
     if(ms===0&&estado.fase!=='terminada')carregar()}
-  function pintar(){var e=estado,es=e.escalao,rest=es?es.restantes:e.restantes,tot=es?es.vagas:e.vagas_total;precos(es);var inf=document.getElementById('esc-info');if(inf){inf.textContent=es?(es.n>1?'As primeiras '+es.de+' vagas já esgotaram. ':'')+(e.proximo?'Depois destas '+es.vagas+' vagas, o preço sobe para '+e.proximo.mensal+'€/mês.':'Últimas vagas de fundador.'):''}document.querySelectorAll('.restam').forEach(function(x){x.textContent=rest});document.querySelectorAll('.total-vagas').forEach(function(x){x.textContent=tot});
+  function pintar(){var e=estado,es=e.escalao,rest=es?es.restantes:e.restantes,tot=es?es.vagas:e.vagas_total;pintarPrecos(es);var inf=document.getElementById('esc-info');if(inf){inf.textContent=es?(es.n>1?'As primeiras '+es.de+' vagas já esgotaram. ':'')+(e.proximo?'Depois destas '+es.vagas+' vagas, o preço sobe para '+e.proximo.mensal+'€/mês.':'Últimas vagas de fundador.'):''}document.querySelectorAll('.restam').forEach(function(x){x.textContent=rest});document.querySelectorAll('.total-vagas').forEach(function(x){x.textContent=tot});
     document.getElementById('bar').style.width=Math.round((tot-rest)/tot*100)+'%';
     document.getElementById('ck-aberto').hidden=e.fase!=='aberta';document.getElementById('ck-antes').hidden=e.fase!=='antes';document.getElementById('ck-fim').hidden=e.fase==='aberta'||e.fase==='antes';
     if(e.fase==='terminada'&&e.restantes<=0)document.getElementById('ck-fim-txt').textContent='Esgotado! As 500 vagas fundador foram todas. Obrigado a todos os fundadores.';
