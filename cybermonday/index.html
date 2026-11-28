@@ -152,7 +152,7 @@ footer a{color:#fff}
       </div>
       <form class="vip vipf" id="vip-top" hidden>
         <p class="vip-t">Guarda já o teu lugar na fila 👇</p>
-        <p class="vip-s">Abre segunda, 30/11, às 00:00. Na lista VIP recebes o link por SMS antes de toda a gente.</p>
+        <p class="vip-s">Segunda, 30/11, às 00:00 abre <strong>só para a Lista VIP</strong>, com link pessoal por SMS. O público só entra às 10:01.</p>
         <input type="text" name="nome" placeholder="Primeiro nome" autocomplete="given-name" required maxlength="80">
         <div class="telrow"><div class="ind"><span class="ind-v" aria-hidden="true">🇵🇹 +351</span><select name="indicativo" aria-label="Indicativo do país"><option value="+351">Portugal (+351)</option></select></div><input type="tel" name="telemovel" placeholder="Telemóvel" autocomplete="tel-national" inputmode="tel" required></div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -230,6 +230,7 @@ footer a{color:#fff}
           <li class="t"><span>Total a pagar hoje</span><span><span data-p="total2">250,00€</span></span></li>
         </ul>
         <p class="muted" style="font-size:14px">Equivale a <span data-p="mes">18,75€</span>/mês pelo acesso à sala, mais o seguro anual.</p>
+        <p class="socio-box" style="background:#1b1b1f;border:1px solid #3a3a40;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px"><strong>Já és ou já foste atleta THISGEN?</strong> Não uses este pagamento: compra na app onde marcas as aulas, na área dos planos («LOWCOST 24h Fundador»).</p>
         <label class="check"><input type="checkbox" id="ck-ok"> <span>Li e aceito as condições da campanha (ver as perguntas frequentes abaixo) e sei que a vaga só fica garantida após o pagamento ser confirmado.</span></label>
         <div class="pay"><span>MB WAY</span><span>Multibanco</span><span>Débito direto</span></div>
         <button class="btn" id="ck-btn" style="width:100%;margin-top:12px" disabled>Avançar para o pagamento seguro</button>
@@ -237,7 +238,7 @@ footer a{color:#fff}
       </div>
 
       <div id="ck-antes" hidden>
-        <p style="color:#d9d9de">As vendas abrem <strong>segunda-feira, 30 de novembro, às 00:00</strong>. Entra na lista VIP: avisamos-te por SMS no minuto em que abrirem, antes de anunciarmos ao público.</p>
+        <p style="color:#d9d9de" id="ck-antes-txt">As vendas abrem <strong>segunda-feira, 30 de novembro</strong>: às <strong>00:00 só para a Lista VIP</strong>, com link pessoal por SMS, e às <strong>10:01</strong> para o público. Entra na lista VIP e compra antes de toda a gente.</p>
         <form class="vip vipf" id="vip">
           <input type="text" name="nome" placeholder="Primeiro nome" autocomplete="given-name" required maxlength="80">
           <div class="telrow"><div class="ind"><span class="ind-v" aria-hidden="true">🇵🇹 +351</span><select name="indicativo" aria-label="Indicativo do país"><option value="+351">Portugal (+351)</option></select></div><input type="tel" name="telemovel" placeholder="Telemóvel" autocomplete="tel-national" inputmode="tel" required></div>
@@ -266,7 +267,7 @@ footer a{color:#fff}
     <details><summary>O que acontece ao fim dos 12 meses?</summary><p>No 1.º ano não pagas quota de sócio (poupas 65€). Na renovação pagas o preço fundador, 225€/ano + 5€ de seguro, e a quota de sócio de 65€, uma única vez, que bloqueia o teu preço para sempre.</p></details>
     <details><summary>As aulas estão incluídas?</summary><p>Os <span data-p="mes">18,75€</span>/mês dão acesso à sala de treino 24h. As aulas são um extra mensal opcional: 9 aulas +10€, 18 aulas +20€, 26 aulas +30€, 35 aulas +40€ ou acesso livre às aulas +45€.</p></details>
     <details><summary>Como é a segurança fora de horas?</summary><p>A entrada é feita com controlo de acessos e o espaço tem videovigilância 24 horas.</p></details>
-    <details><summary>Já sou sócio da THISGEN. Posso aproveitar?</summary><p>Sim. As 500 vagas estão abertas a todos, sócios atuais incluídos. Fala connosco na receção para ajustarmos o teu plano atual.</p></details>
+    <details><summary>Já sou ou já fui atleta da THISGEN. Como compro?</summary><p>Na app da THISGEN onde marcas as aulas, na área dos planos: escolhe «LOWCOST 24h Fundador · 12 meses». O pagamento deste site é só para quem ainda não tem conta na THISGEN. A família THISGEN tem acesso antecipado a partir de segunda às 00:00. Se já és sócio, manténs a tua quota e o teu desconto de fidelização nas aulas. Dúvidas? Fala connosco no WhatsApp.</p></details>
     <details><summary>Como funciona o pagamento?</summary><p>No passo de pagamento escolhes MB WAY (aprovas no telemóvel), referência Multibanco (pagas no multibanco ou no homebanking) ou débito direto. A tua vaga só fica garantida quando o pagamento é confirmado, por isso paga logo a referência: se as vagas esgotarem antes, a referência deixa de garantir lugar e o valor é devolvido.</p></details>
     <details><summary>Posso desistir depois de pagar?</summary><p>Sim. Numa compra online tens 14 dias para desistir sem dares justificação (direito de livre resolução) e recebes o valor total.</p></details>
     <details><summary>Onde fica a THISGEN LOWCOST 24h?</summary><p>Fica a 200 metros da THISGEN Caíde de Rei. A morada exata é revelada aos fundadores no email de confirmação, antes da abertura.</p></details>
@@ -286,7 +287,7 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <p>THISGEN LOWCOST 24h · junto à THISGEN Caíde de Rei</p>
-    <p>Campanha válida de 30/11/2026 às 00:00 até esgotarem as vagas de fundador (500 a 18,75€/mês, 250 a 22,50€/mês e 250 a 26,25€/mês), no máximo até 08/12/2026 às 23:59. Abertura da unidade prevista para a 2.ª quinzena de janeiro de 2027; os 12 meses contam a partir da abertura. 18,75€/mês corresponde a 225€ por 12 meses de acesso à sala de treino, pagos de uma vez, a que acresce o seguro desportivo anual de 25€ (total 250€). <a href="/privacidade.html">Política de Privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
+    <p>Campanha válida de 30/11/2026 às 00:00 (Lista VIP e atletas THISGEN; público a partir das 10:01) até esgotarem as vagas de fundador (500 a 18,75€/mês, 250 a 22,50€/mês e 250 a 26,25€/mês), no máximo até 08/12/2026 às 23:59. Abertura da unidade prevista para a 2.ª quinzena de janeiro de 2027; os 12 meses contam a partir da abertura. 18,75€/mês corresponde a 225€ por 12 meses de acesso à sala de treino, pagos de uma vez, a que acresce o seguro desportivo anual de 25€ (total 250€). <a href="/privacidade.html">Política de Privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
   </div>
 <p style="font-size:13px;opacity:.75;margin-top:10px">Em caso de litígio de consumo, podes recorrer ao CICAP – Centro de Informação de Consumo e Arbitragem do Porto (www.cicap.pt). Mais informação no <a href="https://www.consumidor.gov.pt" rel="noopener">Portal do Consumidor</a>.</p>
 </footer>
@@ -314,6 +315,7 @@ footer a{color:#fff}
   function sid(){try{var s=localStorage.getItem('tg_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'');localStorage.setItem('tg_sid',s)}return s}catch(e){window.__sid=window.__sid||('s'+Date.now()+Math.random().toString(16).slice(2));return window.__sid}}
   function utm(){var q=new URLSearchParams(location.search),o={};['source','medium','campaign','content'].forEach(function(k){var v=q.get('utm_'+k);if(v)o[k]=v});try{if(Object.keys(o).length)sessionStorage.setItem('tg_utm',JSON.stringify(o));else o=JSON.parse(sessionStorage.getItem('tg_utm')||'{}')}catch(e){}if(!o.source&&document.referrer&&document.referrer.indexOf('thisgen.net')<0){try{o.source=new URL(document.referrer).hostname.replace('www.','')}catch(e){}}return o}
   var SID=sid(), UTM=utm(), enviados={};
+  var VT=null;try{var qv=new URLSearchParams(location.search).get('v');if(qv&&/^[a-f0-9]{12,40}$/i.test(qv)){VT=qv;localStorage.setItem('tg_vip',qv)}else{VT=localStorage.getItem('tg_vip')}}catch(e){}
   function ev(n){if(enviados[n])return;enviados[n]=1;var GA={precos:['view_item',{}],cta:['select_promotion',{promotion_name:'Cyber Monday'}],checkout:['begin_checkout',{currency:'EUR',value:TOTAL}],faq:['ver_faq',{}],scroll50:['scroll_50',{}]};if(GA[n])ga(GA[n][0],GA[n][1]);var FB={precos:['ViewContent',{content_name:'LOWCOST Fundador'}],cta:['AddToCart',{value:TOTAL,currency:'EUR'}],checkout:['InitiateCheckout',{value:TOTAL,currency:'EUR'}],lead:['Lead',{}]};if(FB[n])fb(FB[n][0],FB[n][1]);var b=JSON.stringify({c:C,evento:n,sessao:SID,utm:UTM,referrer:document.referrer||null,dispositivo:innerWidth<760?'telemovel':'computador'});
     try{if(navigator.sendBeacon){navigator.sendBeacon(API,new Blob([b],{type:'text/plain'}));return}}catch(e){}
     fetch(API,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}}).catch(function(){})}
@@ -329,15 +331,16 @@ footer a{color:#fff}
   function pad(n){return String(n).padStart(2,'0')}
   function relogio(){if(!estado)return;var alvo=estado.fase==='antes'?Date.parse(estado.inicio):Date.parse(estado.fim);var ms=Math.max(0,alvo-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
     document.getElementById('tb-clock').textContent=(d?d+'d ':'')+pad(h)+':'+pad(m)+':'+pad(s);
-    document.getElementById('tb-txt').textContent=estado.fase==='antes'?'CYBER MONDAY · as vendas abrem em':estado.fase==='aberta'?'VAGAS FUNDADOR · fecha em':'CAMPANHA terminada';
+    document.getElementById('tb-txt').textContent=estado.fase==='antes'?(estado.vip?'LISTA VIP · abre para ti em':(estado.inicio_vip&&Date.now()>=Date.parse(estado.inicio_vip)?'LISTA VIP A COMPRAR · público entra em':'CYBER MONDAY · as vendas abrem em')):estado.fase==='aberta'?'VAGAS FUNDADOR · fecha em':'CAMPANHA terminada';
     if(ms===0&&estado.fase!=='terminada')carregar()}
-  function pintar(){var e=estado,es=e.escalao,rest=es?es.restantes:e.restantes,tot=es?es.vagas:e.vagas_total;pintarPrecos(es);var inf=document.getElementById('esc-info');if(inf){inf.textContent=es?(es.n>1?'As primeiras '+es.de+' vagas já esgotaram. ':'')+(e.proximo?'Depois destas '+es.vagas+' vagas, o preço sobe para '+e.proximo.mensal+'€/mês.':'Últimas vagas de fundador.'):''}document.querySelectorAll('.restam').forEach(function(x){x.textContent=rest});document.querySelectorAll('.total-vagas').forEach(function(x){x.textContent=tot});
+  function pintar(){var e=estado,es=e.escalao,rest=es?es.restantes:e.restantes,tot=es?es.vagas:e.vagas_total;pintarPrecos(es);var inf=document.getElementById('esc-info');if(inf){inf.textContent=es?(es.n>1?'As primeiras '+es.de+' vagas já esgotaram. ':'')+(e.proximo?'Depois destas '+es.vagas+' vagas, o preço sobe para '+e.proximo.mensal+'€/mês.':'Últimas vagas de fundador.'):'';if(e.reservadas_vip>0)inf.textContent+=' '+e.reservadas_vip+' vagas reservadas à Lista VIP até às 10:00 de segunda.';if(e.vip)inf.textContent='Acesso VIP ativo ✅ '+inf.textContent}document.querySelectorAll('.restam').forEach(function(x){x.textContent=rest});document.querySelectorAll('.total-vagas').forEach(function(x){x.textContent=tot});
     document.getElementById('bar').style.width=Math.round((tot-rest)/tot*100)+'%';
     document.getElementById('ck-aberto').hidden=e.fase!=='aberta';document.getElementById('ck-antes').hidden=e.fase!=='antes';var vt=document.getElementById('vip-top');if(vt)vt.hidden=e.fase!=='antes';var cr=document.querySelector('.hero .cta-row');if(cr)cr.hidden=e.fase==='antes';atualizarPartilha();document.getElementById('ck-fim').hidden=e.fase==='aberta'||e.fase==='antes';
     if(e.fase==='terminada'&&e.restantes<=0)document.getElementById('ck-fim-txt').textContent='Esgotado! As 500 vagas fundador foram todas. Obrigado a todos os fundadores.';
     document.getElementById('ck-titulo').textContent=e.fase==='antes'?'Entra primeiro na lista VIP':e.fase==='aberta'?'Garante já a tua vaga':'Campanha terminada';
+    if(e.vip&&e.fase==='antes'){document.querySelectorAll('form.vipf').forEach(function(f){f.hidden=true});var at=document.getElementById('ck-antes-txt');if(at)at.innerHTML='Já estás na <strong>Lista VIP</strong> ✅ As vagas abrem para ti <strong>segunda-feira, 30 de novembro, às 00:00</strong>, dez horas antes do público. Guarda este link.'}
     checkoutUrl=e.checkout;atualizarBtn()}
-  function carregar(){fetch(API+'?c='+C,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.vagas_total){estado=j;pintar();relogio()}}).catch(function(){})}
+  function carregar(){fetch(API+'?c='+C+(VT?'&v='+encodeURIComponent(VT):''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.vagas_total){estado=j;pintar();relogio()}}).catch(function(){})}
   carregar();setInterval(carregar,30000);setInterval(relogio,1000);
   var ok=document.getElementById('ck-ok'),btn=document.getElementById('ck-btn');
   function atualizarBtn(){btn.disabled=!(ok.checked&&checkoutUrl);btn.textContent=checkoutUrl?'Avançar para o pagamento seguro':'Pagamento a abrir dentro de momentos…'}
