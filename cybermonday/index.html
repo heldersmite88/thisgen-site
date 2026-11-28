@@ -96,6 +96,10 @@ tr.best td{background:#fff3e8}
 form.vip{display:grid;gap:12px;margin-top:12px}
 form.vip input[type=text],form.vip input[type=tel],form.vip input[type=email]{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:#111114;color:#fff;font-size:17px;font-family:inherit}
 .msg{min-height:22px;font-weight:700}
+#vip-top{max-width:540px;margin-top:22px;background:rgba(0,0,0,.45);padding:18px;border:1px solid var(--line);border-radius:18px}
+#vip-top .vip-t{margin:0;font-weight:800;font-size:18px}#vip-top .vip-s{margin:0;color:#d9d9de;font-size:15px}
+.share{margin-top:6px;padding:16px;border:1px dashed var(--gold,#f2c230);border-radius:14px;display:grid;gap:10px}.share p{margin:0}
+.share .btn{text-align:center}
 .msg.ok{color:#5be08a}.msg.err{color:#ff7a6a}
 /* faq */
 details{background:#fff;border:1px solid #e7e7ea;border-radius:14px;padding:16px 18px;margin-bottom:10px}
@@ -145,6 +149,16 @@ footer a{color:#fff}
         <a class="btn cta" href="#garantir" data-ev="cta">Garantir a minha vaga</a>
         <a class="btn btn-ghost" href="#precos">Ver o que inclui</a>
       </div>
+      <form class="vip vipf" id="vip-top" hidden>
+        <p class="vip-t">Guarda já o teu lugar na fila 👇</p>
+        <p class="vip-s">Abre segunda, 30/11, às 00:00. Na lista VIP recebes o link por SMS antes de toda a gente.</p>
+        <input type="text" name="nome" placeholder="Primeiro nome" autocomplete="given-name" required maxlength="80">
+        <input type="tel" name="telemovel" placeholder="Telemóvel" autocomplete="tel" inputmode="tel" required>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="check"><input type="checkbox" name="consent" required> <span>Aceito ser contactado pela THISGEN sobre esta campanha. Os meus dados são tratados de acordo com a <a href="/privacidade.html">Política de Privacidade</a>.</span></label>
+        <button class="btn" type="submit" style="width:100%">Guarda a minha vaga</button>
+        <p class="msg" role="status"></p>
+      </form>
     </div>
     <div class="hero-img"><img src="/img/forca-700.jpg" alt="Treino de força na THISGEN" width="700" height="875"></div>
   </div>
@@ -222,16 +236,14 @@ footer a{color:#fff}
       </div>
 
       <div id="ck-antes" hidden>
-        <p style="color:#d9d9de">As vendas abrem <strong>segunda-feira, 30 de novembro, às 00:00</strong>. Entra na lista VIP: avisamos-te por SMS e email no minuto em que abrirem, antes de anunciarmos ao público.</p>
-        <form class="vip" id="vip">
-          <input type="text" name="nome" placeholder="Nome" autocomplete="name" required maxlength="80">
-          <input type="tel" name="telemovel" placeholder="Telemóvel (9 dígitos)" autocomplete="tel" inputmode="tel" required>
-          <input type="email" name="email" placeholder="Email (opcional)" autocomplete="email">
+        <p style="color:#d9d9de">As vendas abrem <strong>segunda-feira, 30 de novembro, às 00:00</strong>. Entra na lista VIP: avisamos-te por SMS no minuto em que abrirem, antes de anunciarmos ao público.</p>
+        <form class="vip vipf" id="vip">
+          <input type="text" name="nome" placeholder="Primeiro nome" autocomplete="given-name" required maxlength="80">
+          <input type="tel" name="telemovel" placeholder="Telemóvel" autocomplete="tel" inputmode="tel" required>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <label class="check"><input type="checkbox" name="socio"> <span>Já sou sócio THISGEN</span></label>
           <label class="check"><input type="checkbox" name="consent" required> <span>Aceito ser contactado pela THISGEN sobre esta campanha. Os meus dados são tratados de acordo com a <a href="/privacidade.html">Política de Privacidade</a>.</span></label>
-          <button class="btn" type="submit">Quero entrar na lista VIP</button>
-          <p class="msg" id="vip-msg" role="status"></p>
+          <button class="btn" type="submit">Guarda a minha vaga</button>
+          <p class="msg" role="status"></p>
         </form>
       </div>
 
@@ -266,6 +278,7 @@ footer a{color:#fff}
     <h2>Restam <span class="restam" style="color:var(--gold)">500</span> vagas</h2>
     <p class="muted" style="margin-bottom:22px">Abre no Cyber Monday, 30 de novembro, e fecha quando esgotarem as 500 vagas (o mais tardar a 8 de dezembro).</p>
     <a class="btn cta" href="#garantir" data-ev="cta">Garantir a minha vaga</a>
+    <p style="margin-top:16px"><a class="btn btn-ghost" id="partilhar" href="#" target="_blank" rel="noopener">Partilhar com um amigo no WhatsApp</a></p>
   </div>
 </section>
 
@@ -319,7 +332,7 @@ footer a{color:#fff}
     if(ms===0&&estado.fase!=='terminada')carregar()}
   function pintar(){var e=estado,es=e.escalao,rest=es?es.restantes:e.restantes,tot=es?es.vagas:e.vagas_total;pintarPrecos(es);var inf=document.getElementById('esc-info');if(inf){inf.textContent=es?(es.n>1?'As primeiras '+es.de+' vagas já esgotaram. ':'')+(e.proximo?'Depois destas '+es.vagas+' vagas, o preço sobe para '+e.proximo.mensal+'€/mês.':'Últimas vagas de fundador.'):''}document.querySelectorAll('.restam').forEach(function(x){x.textContent=rest});document.querySelectorAll('.total-vagas').forEach(function(x){x.textContent=tot});
     document.getElementById('bar').style.width=Math.round((tot-rest)/tot*100)+'%';
-    document.getElementById('ck-aberto').hidden=e.fase!=='aberta';document.getElementById('ck-antes').hidden=e.fase!=='antes';document.getElementById('ck-fim').hidden=e.fase==='aberta'||e.fase==='antes';
+    document.getElementById('ck-aberto').hidden=e.fase!=='aberta';document.getElementById('ck-antes').hidden=e.fase!=='antes';var vt=document.getElementById('vip-top');if(vt)vt.hidden=e.fase!=='antes';var cr=document.querySelector('.hero .cta-row');if(cr)cr.hidden=e.fase==='antes';atualizarPartilha();document.getElementById('ck-fim').hidden=e.fase==='aberta'||e.fase==='antes';
     if(e.fase==='terminada'&&e.restantes<=0)document.getElementById('ck-fim-txt').textContent='Esgotado! As 500 vagas fundador foram todas. Obrigado a todos os fundadores.';
     document.getElementById('ck-titulo').textContent=e.fase==='antes'?'Entra primeiro na lista VIP':e.fase==='aberta'?'Garante já a tua vaga':'Campanha terminada';
     checkoutUrl=e.checkout;atualizarBtn()}
@@ -329,10 +342,19 @@ footer a{color:#fff}
   function atualizarBtn(){btn.disabled=!(ok.checked&&checkoutUrl);btn.textContent=checkoutUrl?'Avançar para o pagamento seguro':'Pagamento a abrir dentro de momentos…'}
   ok.addEventListener('change',atualizarBtn);
   btn.addEventListener('click',function(){if(!checkoutUrl)return;ev('checkout');setTimeout(function(){location.href=checkoutUrl},150)});
-  document.getElementById('vip').addEventListener('submit',function(f){f.preventDefault();var fm=f.target,msg=document.getElementById('vip-msg');msg.className='msg';msg.textContent='A guardar…';
-    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'lead',sessao:SID,utm:UTM,nome:fm.nome.value,telemovel:fm.telemovel.value,email:fm.email.value||null,socio_atual:fm.socio.checked,consentimento:fm.consent.checked,website:fm.website.value})})
-    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});ga('generate_lead',{lead_source:'lista_vip'});msg.className='msg ok';msg.textContent='Estás na lista VIP ✅ Vais receber a confirmação em poucos minutos (se deixaste email, vê também o spam).';fm.reset()}else{msg.className='msg err';msg.textContent=j.erro||'Não foi possível guardar.'}})
-    .catch(function(){msg.className='msg err';msg.textContent='Sem ligação. Tenta outra vez.'})});
+  function txtPartilha(link){var es=estado&&estado.escalao,m=es?es.mensal:'18,75',t=es?es.total:250;return 'Vai abrir a THISGEN LOWCOST 24h junto à THISGEN Caíde de Rei 💪 Ginásio aberto 24h por '+m+'€/mês ('+t+'€/ano com seguro), só para as vagas de fundador. Vê aqui e entra comigo: '+link}
+  function waLink(link){return 'https://wa.me/?text='+encodeURIComponent(txtPartilha(link))}
+  function atualizarPartilha(){var a=document.getElementById('partilhar');if(a)a.href=waLink('https://www.thisgen.net/cybermonday/?utm_source=partilha&utm_medium=whatsapp')}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#partilhar,.share a');if(a)ga('share',{method:'whatsapp',content_type:'cybermonday'})});
+  atualizarPartilha();
+  document.querySelectorAll('form.vipf').forEach(function(fm){fm.addEventListener('submit',function(f){f.preventDefault();var msg=fm.querySelector('.msg'),nome=fm.nome.value,tel=fm.telemovel.value;msg.className='msg';msg.textContent='A guardar…';
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'lead',sessao:SID,utm:UTM,nome:nome,telemovel:tel,email:null,socio_atual:false,consentimento:fm.consent.checked,website:fm.website.value})})
+    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});ga('generate_lead',{lead_source:'lista_vip'});msg.className='msg ok';msg.textContent='Estás na lista VIP ✅ Vais receber um SMS de confirmação.';
+      var ref=((nome.trim().split(/\s+/)[0]||'amigo').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase().slice(0,12)||'amigo')+String(tel).replace(/\D/g,'').slice(-3);
+      var link='https://www.thisgen.net/cybermonday/?utm_source=amigo&utm_medium=whatsapp&utm_campaign='+ref;
+      if(!fm.querySelector('.share')){var d=document.createElement('div');d.className='share';d.innerHTML='<p><strong>Traz um amigo 🤝</strong> Treinar acompanhado custa menos a começar. Envia-lhe o teu convite antes que as vagas acabem.</p><a class="btn" target="_blank" rel="noopener">Enviar convite no WhatsApp</a>';d.querySelector('a').href=waLink(link);fm.appendChild(d)}
+      fm.querySelectorAll('input:not([name=website])').forEach(function(i){if(i.type==='checkbox')i.checked=false;else i.value=''})}else{msg.className='msg err';msg.textContent=j.erro||'Não foi possível guardar.'}})
+    .catch(function(){msg.className='msg err';msg.textContent='Sem ligação. Tenta outra vez.'})})});
 })();
 </script>
 </body>
