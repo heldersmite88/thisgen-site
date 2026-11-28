@@ -38,10 +38,10 @@
     if (loaded) return; loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', GA_ID, { anonymize_ip: true });
+    // Google Tag Manager (GTM-W2ZQN882): carrega o GA4 e o resto das medições, só depois de aceitar cookies
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     var s = document.createElement('script'); s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-W2ZQN882'; document.head.appendChild(s);
     loadPixel();
   }
   // Pixel da Meta (só depois de aceitar cookies)
