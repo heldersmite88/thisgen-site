@@ -50,6 +50,40 @@
   </div>
 </header>
 
+<section class="cm-banner" aria-label="Campanha THISGEN LOWCOST 24h">
+  <style>
+  .cm-banner{background:#0b0b0c;color:#fff;font-family:Barlow,system-ui,sans-serif}
+  .cm-banner .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:340px}
+  .cm-banner .tx{padding:40px 24px 40px 32px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .cm-banner .tags{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .cm-banner .tag{background:#d7261e;font-weight:800;font-size:14px;letter-spacing:3px;padding:7px 12px;text-transform:uppercase}
+  .cm-banner .st{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c9c9cf}
+  .cm-banner h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,6vw,64px);line-height:.95;text-transform:uppercase}
+  .cm-banner h2 span{color:#d7261e}
+  .cm-banner p{margin:0;font-size:clamp(17px,2vw,21px);font-weight:600;max-width:560px}
+  .cm-banner p strong{color:#f5c542}
+  .cm-banner .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
+  .cm-banner .go{background:#fff;color:#0b0b0c;font-weight:800;font-size:18px;padding:15px 24px;text-transform:uppercase;text-decoration:none;letter-spacing:1px;min-height:44px;display:inline-flex;align-items:center}
+  .cm-banner .go:hover{background:#f5c542}
+  .cm-banner .sm{font-size:14px;color:#a3a3ab}
+  .cm-banner .ph{position:relative;min-height:220px}
+  .cm-banner .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.1)}
+  .cm-banner .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 0%,rgba(11,11,12,.15) 45%,rgba(11,11,12,0) 100%)}
+  .cm-banner .ph i{position:absolute;right:14px;bottom:12px;z-index:2;font-style:normal;font-size:12px;font-weight:600;background:rgba(11,11,12,.6);padding:3px 8px}
+  @media(max-width:760px){.cm-banner .in{grid-template-columns:1fr}.cm-banner .ph{order:-1;min-height:200px}.cm-banner .ph:after{background:linear-gradient(180deg,rgba(11,11,12,0) 40%,#0b0b0c 100%)}.cm-banner .tx{padding:8px 20px 28px}}
+  </style>
+  <div class="in">
+    <div class="tx">
+      <div class="tags"><span class="tag">Novo · Cyber Monday</span><span class="st" id="cm-st">Abre segunda 30/11 às 00:00</span></div>
+      <h2>THISGEN LOWCOST <span>24h</span></h2>
+      <p>Treina a qualquer hora por <strong>18,75€/mês</strong>, num pagamento único anual de 250€ (225€ + 25€ de seguro). Vagas de fundador limitadas.</p>
+      <div class="row"><a class="go" href="/cybermonday/?utm_source=site&amp;utm_medium=banner&amp;utm_campaign=cybermonday">Garantir a minha vaga</a><span class="sm">Abre na 2.ª quinzena de janeiro, junto à THISGEN Caíde de Rei</span></div>
+    </div>
+    <div class="ph"><img src="img/forca-700.jpg" alt="Atletas a treinar com barra" loading="lazy"><i>Imagem ilustrativa</i></div>
+  </div>
+  <script>(function(){var el=document.getElementById('cm-st');if(Date.now()>=Date.parse('2026-11-30T00:00:00Z'))el.textContent=Date.now()<Date.parse('2026-12-09T00:00:00Z')?'Vagas abertas agora':'';if(Date.now()>=Date.parse('2026-12-09T00:00:00Z'))el.closest('.cm-banner').hidden=true})();</script>
+</section>
+
 <main>
 <section class="hero">
   <img src="img/aula-de-grupo-thisgen-1600.jpg"
