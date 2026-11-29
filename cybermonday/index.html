@@ -152,7 +152,7 @@ footer a{color:#fff}
       </div>
       <form class="vip vipf" id="vip-top" hidden>
         <p class="vip-t">Guarda já o teu lugar na fila 👇</p>
-        <p class="vip-s">Segunda, 30/11, às 00:00 abre <strong>só para a Lista VIP</strong>, com link pessoal por SMS. O público só entra às 10:01.</p>
+        <p class="vip-s">Segunda, 30/11, às 00:00 abre <strong>só para a Lista VIP</strong>, com link pessoal por WhatsApp. O público só entra às 10:01.</p>
         <input type="text" name="nome" placeholder="Primeiro nome" autocomplete="given-name" required maxlength="80">
         <div class="telrow"><div class="ind"><span class="ind-v" aria-hidden="true">🇵🇹 +351</span><select name="indicativo" aria-label="Indicativo do país"><option value="+351">Portugal (+351)</option></select></div><input type="tel" name="telemovel" placeholder="Telemóvel" autocomplete="tel-national" inputmode="tel" required></div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -238,7 +238,7 @@ footer a{color:#fff}
       </div>
 
       <div id="ck-antes" hidden>
-        <p style="color:#d9d9de" id="ck-antes-txt">As vendas abrem <strong>segunda-feira, 30 de novembro</strong>: às <strong>00:00 só para a Lista VIP</strong>, com link pessoal por SMS, e às <strong>10:01</strong> para o público. Entra na lista VIP e compra antes de toda a gente.</p>
+        <p style="color:#d9d9de" id="ck-antes-txt">As vendas abrem <strong>segunda-feira, 30 de novembro</strong>: às <strong>00:00 só para a Lista VIP</strong>, com link pessoal por WhatsApp, e às <strong>10:01</strong> para o público. Entra na lista VIP e compra antes de toda a gente.</p>
         <form class="vip vipf" id="vip">
           <input type="text" name="nome" placeholder="Primeiro nome" autocomplete="given-name" required maxlength="80">
           <div class="telrow"><div class="ind"><span class="ind-v" aria-hidden="true">🇵🇹 +351</span><select name="indicativo" aria-label="Indicativo do país"><option value="+351">Portugal (+351)</option></select></div><input type="tel" name="telemovel" placeholder="Telemóvel" autocomplete="tel-national" inputmode="tel" required></div>
@@ -356,7 +356,7 @@ footer a{color:#fff}
   function telValido(ind,t){t=String(t).replace(/[^\d+]/g,'');if(t.indexOf('00')===0)t='+'+t.slice(2);if(t.charAt(0)!=='+')t=ind+t.replace(/^0+/,'');return t.indexOf('+351')===0?/^\+3519\d{8}$/.test(t):/^\+[1-9]\d{7,14}$/.test(t)}
   document.querySelectorAll('form.vipf').forEach(function(fm){fm.addEventListener('submit',function(f){f.preventDefault();var msg=fm.querySelector('.msg'),nome=fm.nome.value,tel=fm.telemovel.value,ind=fm.indicativo.value;if(!telValido(ind,tel)){msg.className='msg err';msg.textContent=ind==='+351'?'Confirma o número: um telemóvel português tem 9 dígitos e começa por 9.':'Confirma o número de telemóvel e o indicativo do país.';return}msg.className='msg';msg.textContent='A guardar…';
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'lead',sessao:SID,utm:UTM,nome:nome,telemovel:tel,indicativo:ind,email:null,socio_atual:false,consentimento:fm.consent.checked,website:fm.website.value})})
-    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});ga('generate_lead',{lead_source:'lista_vip'});msg.className='msg ok';msg.textContent=ind==='+351'?'Estás na lista VIP ✅ Vais receber um SMS de confirmação.':'Estás na lista VIP ✅ Vamos avisar-te antes de as vagas abrirem.';
+    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});ga('generate_lead',{lead_source:'lista_vip'});msg.className='msg ok';msg.textContent='Estás na lista VIP ✅ Vais receber a confirmação no WhatsApp.';
       var ref=((nome.trim().split(/\s+/)[0]||'amigo').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase().slice(0,12)||'amigo')+String(tel).replace(/\D/g,'').slice(-3);
       var link='https://www.thisgen.net/cybermonday/?utm_source=amigo&utm_medium=whatsapp&utm_campaign='+ref;
       if(!fm.querySelector('.share')){var d=document.createElement('div');d.className='share';d.innerHTML='<p><strong>Traz um amigo 🤝</strong> Treinar acompanhado custa menos a começar. Envia-lhe o teu convite antes que as vagas acabem.</p><a class="btn" target="_blank" rel="noopener">Enviar convite no WhatsApp</a>';d.querySelector('a').href=waLink(link);fm.appendChild(d)}
