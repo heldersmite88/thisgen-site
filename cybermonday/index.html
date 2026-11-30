@@ -226,8 +226,8 @@ footer a{color:#fff}
     <p class="eyebrow">Como funciona</p>
     <h2>3 passos e estás dentro</h2>
     <div class="steps">
-      <div class="step"><h3>Garante</h3><p class="muted">Pagas <span data-p="socio">258,49€</span> (<span data-p="total">250€</span> + taxa) por MB WAY ou referência Multibanco.</p></div>
-      <div class="step"><h3>Confirmação</h3><p class="muted">A vaga só é tua quando o pagamento fica confirmado. Recebes a confirmação no WhatsApp.</p></div>
+      <div class="step"><h3>Garante</h3><p class="muted">Pagas <span data-p="total">250€</span> por MB WAY ou referência Multibanco.</p></div>
+      <div class="step"><h3>Confirmação</h3><p class="muted">A vaga só é tua quando o pagamento fica confirmado. Recebes a confirmação no email.</p></div>
       <div class="step"><h3>Treina</h3><p class="muted">Na abertura, em janeiro, ativas o teu acesso e treinas quando quiseres, 24 horas por dia.</p></div>
     </div>
   </div>
@@ -243,28 +243,15 @@ footer a{color:#fff}
         <ul>
           <li><span>THISGEN LOWCOST 24h · 12 meses</span><span><span data-p="base2">225,00€</span></span></li>
           <li><span>Seguro desportivo anual</span><span>25,00€</span></li>
-          <li><span>Taxa de pagamento (MB WAY / Multibanco)</span><span><span data-p="taxa">8,49€</span></span></li>
-          <li class="t"><span>Total a pagar hoje</span><span><span data-p="socio">258,49€</span></span></li>
+          <li class="t"><span>Total a pagar hoje</span><span><span data-p="total2">250,00€</span></span></li>
         </ul>
         <p class="muted" style="font-size:14px">Equivale a <span data-p="mes">18,75€</span>/mês pelo acesso à sala, mais o seguro anual.</p>
-        <div hidden><input type="email" id="ck-email"><p id="ck-atleta"></p><input type="checkbox" id="ck-ok"><button id="ck-btn"></button></div>
-        <div id="atleta"></div>
-        <p class="muted" style="font-size:15px;margin:0 0 10px">Escolhe como pagas: <strong>MB WAY</strong> (aprovas na app) ou <strong>referência Multibanco</strong> (recebes no WhatsApp). Serve para toda a gente, quer já sejas atleta THISGEN quer seja a tua primeira vez, com número português ou estrangeiro.</p>
-        <form class="vip" id="atleta-f">
-        <input type="text" name="nome" placeholder="Nome e apelido" autocomplete="name" required maxlength="80">
-        <input type="email" name="email" placeholder="Email (se és ou foste atleta THISGEN, o da tua conta)" autocomplete="email" inputmode="email" required maxlength="120">
-        <input type="tel" name="telemovel" placeholder="Telemóvel (estrangeiro: com indicativo, ex. +41…)" autocomplete="tel" inputmode="tel" required>
-        <input type="text" name="nif" placeholder="NIF para a fatura (opcional)" inputmode="numeric" maxlength="12" autocomplete="off">
-        <div class="metodos" role="radiogroup" aria-label="Forma de pagamento">
-          <label class="met"><input type="radio" name="metodo" value="mbway" checked><span><b>MB WAY</b><small>Recebes o pedido na app e aprovas em 4 minutos</small></span></label>
-          <label class="met"><input type="radio" name="metodo" value="multibanco"><span><b>Referência Multibanco</b><small>Recebes entidade, referência e valor no WhatsApp</small></span></label>
-        </div>
-        <input type="tel" name="mbway" id="mbway-n" placeholder="Número MB WAY (português, 9 dígitos)" inputmode="tel" maxlength="16" hidden>
-        <label class="check"><input type="checkbox" name="ok"> <span>Li e aceito as condições da campanha (ver as perguntas frequentes abaixo). A vaga fica reservada 5 minutos e só é garantida quando o pagamento for confirmado.</span></label>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <button class="btn" type="submit" style="width:100%">Pagar e garantir a minha vaga</button>
-        <p class="msg" role="status"></p>
-      </form>
+        <p class="socio-box" style="background:#1b1b1f;border:1px solid #3a3a40;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px"><strong>Já és ou já foste atleta THISGEN?</strong> Não uses este pagamento. <a href="#atleta" style="color:#f5c542;font-weight:800">Pede aqui a tua vaga</a> e pagas <strong><span data-p="socio">258,49€</span></strong> (<span data-p="total">250€</span> + taxa de pagamento) por MB WAY ou referência Multibanco.</p>
+        <input type="email" id="ck-email" placeholder="O teu email" autocomplete="email" inputmode="email" maxlength="120" style="width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:#111114;color:#fff;font-size:17px;font-family:inherit;margin:0 0 12px">
+        <p id="ck-atleta" hidden style="background:#14281a;border:1px solid #2f6b3e;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px"></p>
+        <label class="check"><input type="checkbox" id="ck-ok"> <span>Li e aceito as condições da campanha (ver as perguntas frequentes abaixo) e sei que a vaga só fica garantida após o pagamento ser confirmado.</span></label>
+        <div class="pay"><span>MB WAY</span><span>Multibanco</span></div>
+        <button class="btn" id="ck-btn" style="width:100%;margin-top:12px" disabled>Avançar para o pagamento seguro</button>
         <p class="vagas-ck muted" style="margin-top:12px;font-size:14px">Restam <b class="restam">500</b> vagas. O contador só desce quando um pagamento fica confirmado.</p>
       </div>
 
@@ -290,7 +277,28 @@ footer a{color:#fff}
 </section>
 
 
-
+<section id="atleta" style="padding-top:0">
+  <div class="wrap" style="max-width:640px;margin:0 auto">
+    <div style="background:#141417;border:1px solid var(--line);border-radius:18px;padding:22px">
+      <p class="eyebrow">Família THISGEN</p>
+      <h2 style="font-size:34px;margin:8px 0 10px">Sou ou fui atleta THISGEN</h2>
+      <p class="muted" style="margin:0 0 6px">Já tens conta na THISGEN? Pede aqui a tua vaga de fundador. Escolhe como pagas os <strong><span data-p="socio">258,49€</span></strong> (<span data-p="total">250€</span> + taxa de pagamento): <strong>MB WAY</strong> (aprovas na app) ou <strong>referência Multibanco</strong> (recebes no WhatsApp). A vaga fica reservada 5 minutos para ti. Usa o email e o telemóvel da tua conta; serve qualquer número, português ou estrangeiro.</p>
+      <form class="vip" id="atleta-f">
+        <input type="text" name="nome" placeholder="Nome e apelido" autocomplete="name" required maxlength="80">
+        <input type="email" name="email" placeholder="Email da tua conta THISGEN" autocomplete="email" inputmode="email" required maxlength="120">
+        <input type="tel" name="telemovel" placeholder="Telemóvel (estrangeiro: com indicativo, ex. +41…)" autocomplete="tel" inputmode="tel" required>
+        <div class="metodos" role="radiogroup" aria-label="Forma de pagamento">
+          <label class="met"><input type="radio" name="metodo" value="mbway" checked><span><b>MB WAY</b><small>Recebes o pedido na app e aprovas em 4 minutos</small></span></label>
+          <label class="met"><input type="radio" name="metodo" value="multibanco"><span><b>Referência Multibanco</b><small>Recebes entidade, referência e valor no WhatsApp</small></span></label>
+        </div>
+        <input type="tel" name="mbway" id="mbway-n" placeholder="Número MB WAY (português, 9 dígitos)" inputmode="tel" maxlength="16" hidden>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn" type="submit" style="width:100%">Pagar e garantir a minha vaga</button>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
 <section class="light" id="faq">
   <div class="wrap" style="max-width:860px">
     <p class="eyebrow">Perguntas frequentes</p>
@@ -301,8 +309,8 @@ footer a{color:#fff}
     <details><summary>O que acontece ao fim dos 12 meses?</summary><p>No 1.º ano não pagas quota de sócio (poupas 65€). Na renovação pagas o preço fundador, 225€/ano + 5€ de seguro, e a quota de sócio de 65€, uma única vez, que bloqueia o teu preço para sempre.</p></details>
     <details><summary>As aulas estão incluídas?</summary><p>Os <span data-p="mes">18,75€</span>/mês dão acesso à sala de treino 24h. As aulas são um extra mensal opcional: 9 aulas +10€, 18 aulas +20€, 26 aulas +30€, 35 aulas +40€ ou acesso livre às aulas +45€.</p></details>
     <details><summary>Como é a segurança fora de horas?</summary><p>A entrada é feita com controlo de acessos e o espaço tem videovigilância 24 horas.</p></details>
-    <details><summary>Já sou ou já fui atleta da THISGEN. Como compro?</summary><p>Da mesma forma que toda a gente: preenche o <a href="#garantir">formulário da vaga</a> com o email e o telemóvel da tua conta e escolhe MB WAY ou referência Multibanco. A vaga fica reservada 5 minutos e é tua quando o pagamento é confirmado. Se já és sócio, manténs a tua quota e o teu desconto de fidelização nas aulas. Dúvidas? Fala connosco no WhatsApp.</p></details>
-    <details><summary>Como funciona o pagamento?</summary><p>No formulário escolhes MB WAY (recebes o pedido na app e aprovas em 4 minutos) ou referência Multibanco (recebes no WhatsApp a entidade, a referência e o valor, e pagas no multibanco ou no homebanking). O total é <span data-p="socio">258,49€</span>: <span data-p="total">250€</span> + a taxa do pagamento. A vaga fica reservada 5 minutos e só fica garantida quando o pagamento é confirmado, por isso paga logo: se as vagas esgotarem antes, a referência deixa de garantir lugar e o valor é devolvido.</p></details>
+    <details><summary>Já sou ou já fui atleta da THISGEN. Como compro?</summary><p>Não uses o pagamento deste site (é só para quem ainda não tem conta na THISGEN). Preenche o formulário <a href="#atleta">«Sou ou fui atleta THISGEN»</a> com o email e o telemóvel da tua conta: enviamos-te um pedido MB WAY para esse telemóvel e tens 4 minutos para o aprovar (a vaga fica reservada durante esse tempo). A vaga fica tua quando o pagamento é confirmado. A família THISGEN tem acesso antecipado a partir de segunda às 00:00. Se já és sócio, manténs a tua quota e o teu desconto de fidelização nas aulas. Dúvidas? Fala connosco no WhatsApp.</p></details>
+    <details><summary>Como funciona o pagamento?</summary><p>No passo de pagamento escolhes MB WAY (aprovas no telemóvel), ou referência Multibanco (pagas no multibanco ou no homebanking). Quem já é ou foi atleta THISGEN escolhe o mesmo no formulário «Sou ou fui atleta THISGEN». A tua vaga só fica garantida quando o pagamento é confirmado, por isso paga logo a referência: se as vagas esgotarem antes, a referência deixa de garantir lugar e o valor é devolvido.</p></details>
     <details><summary>Posso desistir depois de pagar?</summary><p>Sim. Numa compra online tens 14 dias para desistir sem dares justificação (direito de livre resolução) e recebes o valor total.</p></details>
     <details><summary>Onde fica a THISGEN LOWCOST 24h?</summary><p>Fica a 200 metros da THISGEN Caíde de Rei. A morada exata é revelada aos fundadores no email de confirmação, antes da abertura.</p></details>
     <details><summary>As 500 vagas são mesmo 500?</summary><p>São. O contador é real e desce automaticamente sempre que um pagamento é confirmado. Quando chegar a zero, a campanha fecha.</p></details>
@@ -345,7 +353,7 @@ footer a{color:#fff}
 
   var estado=null, checkoutUrl=null, TOTAL=250;
   function eur(v){return String(v)+'€'}
-  function pintarPrecos(es){if(!es)return;var t=Number(es.total),b=t-25;TOTAL=t;var m={mes:es.mensal+'€',total:t+'€',total2:t+',00€',base:b+'€',base2:b+',00€',dia:(Math.ceil(t/365*100)/100).toFixed(2).replace('.',',')+'€',socio:(Math.round((t*1.03+0.99)*100)/100).toFixed(2).replace('.',',')+'€',taxa:(Math.round((t*0.03+0.99)*100)/100).toFixed(2).replace('.',',')+'€'};document.querySelectorAll('[data-p]').forEach(function(x){var v=m[x.getAttribute('data-p')];if(v)x.textContent=v})}
+  function pintarPrecos(es){if(!es)return;var t=Number(es.total),b=t-25;TOTAL=t;var m={mes:es.mensal+'€',total:t+'€',total2:t+',00€',base:b+'€',base2:b+',00€',dia:(Math.ceil(t/365*100)/100).toFixed(2).replace('.',',')+'€',socio:(Math.round((t*1.03+0.99)*100)/100).toFixed(2).replace('.',',')+'€'};document.querySelectorAll('[data-p]').forEach(function(x){var v=m[x.getAttribute('data-p')];if(v)x.textContent=v})}
   function sid(){try{var s=localStorage.getItem('tg_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'');localStorage.setItem('tg_sid',s)}return s}catch(e){window.__sid=window.__sid||('s'+Date.now()+Math.random().toString(16).slice(2));return window.__sid}}
   function utm(){var q=new URLSearchParams(location.search),o={};['source','medium','campaign','content'].forEach(function(k){var v=q.get('utm_'+k);if(v)o[k]=v});try{if(Object.keys(o).length)sessionStorage.setItem('tg_utm',JSON.stringify(o));else o=JSON.parse(sessionStorage.getItem('tg_utm')||'{}')}catch(e){}if(!o.source&&document.referrer&&document.referrer.indexOf('thisgen.net')<0){try{o.source=new URL(document.referrer).hostname.replace('www.','')}catch(e){}}return o}
   var SID=sid(), UTM=utm(), enviados={};
@@ -397,8 +405,8 @@ footer a{color:#fff}
     document.getElementById('completar-f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=f.querySelector('.msg'),em=f.email.value.trim();if(!EM.test(em)){m.className='msg err';m.textContent='Confirma o teu email.';return}m.className='msg';m.textContent='A guardar…';
       fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'completar',sessao:SID,token:VT,email:em})}).then(function(r){return r.json()}).then(function(j){if(j.ok){m.className='msg ok';m.textContent='Inscrição completa ✅ Até segunda às 00:00!';setTimeout(function(){cx.hidden=true},2500)}else{m.className='msg err';m.textContent=j.erro||'Não foi possível guardar. Tenta outra vez.'}}).catch(function(){m.className='msg err';m.textContent='Sem ligação. Tenta outra vez.'})});
     (function(){var f=document.getElementById('atleta-f'),mb=document.getElementById('mbway-n');function est(t){t=String(t).replace(/[^\d+]/g,'');if(t.indexOf('00')===0)t='+'+t.slice(2);return t.charAt(0)==='+'&&t.indexOf('+351')!==0}function upd(){var met=(f.querySelector('input[name=metodo]:checked')||{}).value;mb.hidden=!(met==='mbway'&&est(f.telemovel.value))}f.addEventListener('change',upd);f.telemovel.addEventListener('input',upd);upd()})();
-    document.getElementById('atleta-f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=f.querySelector('.msg'),em=f.email.value.trim(),tel=f.telemovel.value,met=(f.querySelector('input[name=metodo]:checked')||{}).value||'mbway',mbn=document.getElementById('mbway-n');if(!EM.test(em)){m.className='msg err';m.textContent='Confirma o teu email.';return}if(!telValido('+351',tel)){m.className='msg err';m.textContent='Confirma o telemóvel (9 dígitos, começa por 9; se for estrangeiro, escreve com o indicativo, ex.: +34…).';return}var nif=(f.nif.value||'').replace(/\D/g,'');if(nif&&nif.length!==9){m.className='msg err';m.textContent='O NIF tem 9 dígitos (ou deixa em branco).';f.nif.focus();return}if(!f.ok.checked){m.className='msg err';m.textContent='Confirma que aceitas as condições da campanha.';return}if(!mbn.hidden&&!telValido('+351',mbn.value)){m.className='msg err';m.textContent='O MB WAY só funciona com número português: indica-o (9 dígitos) ou escolhe referência Multibanco.';mbn.focus();return}m.className='msg';m.textContent='A enviar…';
-      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'atleta',sessao:SID,nome:f.nome.value,email:em,telemovel:tel,indicativo:'+351',metodo:met,mbway:mbn.hidden?'':mbn.value,nif:nif,website:f.website.value})}).then(function(r){return r.json()}).then(function(j){if(j.ok){ga('generate_lead',{lead_source:'atleta'});ga('begin_checkout',{currency:'EUR',value:TOTAL,payment_type:met});m.className='msg ok';m.textContent=(met==='multibanco'?'Pedido recebido ✅ Dentro de 1 minuto recebes no WhatsApp a referência Multibanco (entidade, referência e valor). A vaga fica reservada 5 minutos.':'Pedido recebido ✅ Dentro de 1 minuto recebes o pedido MB WAY na app: aprova-o em 4 minutos. A vaga fica reservada 5 minutos.');f.querySelector('button').disabled=true}else{m.className='msg err';m.textContent=j.erro||'Não foi possível enviar. Tenta outra vez.'}}).catch(function(){m.className='msg err';m.textContent='Sem ligação. Tenta outra vez.'})});
+    document.getElementById('atleta-f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=f.querySelector('.msg'),em=f.email.value.trim(),tel=f.telemovel.value,met=(f.querySelector('input[name=metodo]:checked')||{}).value||'mbway',mbn=document.getElementById('mbway-n');if(!EM.test(em)){m.className='msg err';m.textContent='Confirma o teu email.';return}if(!telValido('+351',tel)){m.className='msg err';m.textContent='Confirma o telemóvel (9 dígitos, começa por 9; se for estrangeiro, escreve com o indicativo, ex.: +34…).';return}if(!mbn.hidden&&!telValido('+351',mbn.value)){m.className='msg err';m.textContent='O MB WAY só funciona com número português: indica-o (9 dígitos) ou escolhe referência Multibanco.';mbn.focus();return}m.className='msg';m.textContent='A enviar…';
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'atleta',sessao:SID,nome:f.nome.value,email:em,telemovel:tel,indicativo:'+351',metodo:met,mbway:mbn.hidden?'':mbn.value,website:f.website.value})}).then(function(r){return r.json()}).then(function(j){if(j.ok){ga('generate_lead',{lead_source:'atleta'});ga('begin_checkout',{currency:'EUR',value:TOTAL,payment_type:met});m.className='msg ok';m.textContent=j.encontrado?(met==='multibanco'?'Pedido recebido ✅ Dentro de 1 minuto recebes no WhatsApp a referência Multibanco (entidade, referência e valor). A vaga fica reservada 5 minutos.':'Pedido recebido ✅ Dentro de 1 minuto recebes o pedido MB WAY na app: aprova-o em 4 minutos. A vaga fica reservada 5 minutos.'):'Pedido recebido ✅ Não encontrámos a tua conta com estes dados: vamos falar contigo pelo WhatsApp para confirmar.';f.querySelector('button').disabled=true}else{m.className='msg err';m.textContent=j.erro||'Não foi possível enviar. Tenta outra vez.'}}).catch(function(){m.className='msg err';m.textContent='Sem ligação. Tenta outra vez.'})});
   })();
   document.querySelectorAll('form.vipf').forEach(function(fm){fm.addEventListener('submit',function(f){f.preventDefault();var msg=fm.querySelector('.msg'),nome=fm.nome.value,tel=fm.telemovel.value,ind=fm.indicativo.value,em=(fm.email.value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){msg.className='msg err';msg.textContent='Confirma o teu email: é para lá que vai a confirmação da vaga.';return}if(!telValido(ind,tel)){msg.className='msg err';msg.textContent=ind==='+351'?'Confirma o número: um telemóvel português tem 9 dígitos e começa por 9.':'Confirma o número de telemóvel e o indicativo do país.';return}msg.className='msg';msg.textContent='A guardar…';
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'lead',sessao:SID,utm:UTM,nome:nome,telemovel:tel,indicativo:ind,email:em,socio_atual:false,consentimento:fm.consent.checked,website:fm.website.value})})
