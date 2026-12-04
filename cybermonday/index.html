@@ -240,6 +240,20 @@ footer a{color:#fff}
       <h2 id="ck-titulo" style="font-size:clamp(30px,4.5vw,46px)">Garante já a tua vaga</h2>
 
       <div id="ck-aberto" hidden>
+        <div id="ck-gate">
+          <p style="color:#d9d9de;margin:0 0 4px"><strong>Passo 1 de 2.</strong> Diz-nos para onde enviamos a confirmação da tua vaga. A seguir vês o resumo e pagas em segurança por MB WAY ou Multibanco.</p>
+          <form class="vip vipf" id="ck-lead">
+            <input type="text" name="nome" placeholder="Primeiro nome" autocomplete="given-name" required maxlength="80">
+            <div class="telrow"><div class="ind"><span class="ind-v" aria-hidden="true">🇵🇹 +351</span><select name="indicativo" aria-label="Indicativo do país"><option value="+351">Portugal (+351)</option></select></div><input type="tel" name="telemovel" placeholder="Telemóvel" autocomplete="tel-national" inputmode="tel" required></div>
+            <input type="email" name="email" placeholder="Email" autocomplete="email" inputmode="email" required maxlength="120">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <label class="check"><input type="checkbox" name="consent" required> <span>Aceito ser contactado pela THISGEN sobre esta campanha. Os meus dados são tratados de acordo com a <a href="/privacidade.html">Política de Privacidade</a>.</span></label>
+            <button class="btn" type="submit" style="width:100%">Continuar para o pagamento</button>
+            <p class="msg" role="status"></p>
+          </form>
+          <p class="muted" style="font-size:14px;margin:10px 0 0">Já és ou já foste atleta THISGEN? <a href="#atleta" style="color:#f5c542;font-weight:800">Pede aqui a tua vaga</a>.</p>
+        </div>
+        <div id="ck-pag" hidden>
         <ul>
           <li><span>THISGEN LOWCOST 24h · 12 meses</span><span><span data-p="base2">225,00€</span></span></li>
           <li><span>Seguro desportivo anual</span><span>25,00€</span></li>
@@ -256,6 +270,7 @@ footer a{color:#fff}
         <button class="btn" id="ck-btn" style="width:100%;margin-top:12px" disabled>Avançar para o pagamento seguro</button>
         <p class="garantia" style="background:#14281a;border:1px solid #2f6b3e;border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0 0">🛡️ <strong>Garantia THISGEN:</strong> se a LOWCOST 24h não abrir até 15 de fevereiro de 2027, devolvemos-te os <span data-p="total">250€</span>. A devolução é feita presencialmente na THISGEN Caíde de Rei e não inclui a taxa do pagamento.</p>
         <p class="vagas-ck muted" style="margin-top:12px;font-size:14px">Restam <b class="restam">500</b> vagas. O contador só desce quando um pagamento fica confirmado.</p>
+        </div>
       </div>
 
       <div id="ck-antes" hidden>
@@ -355,7 +370,7 @@ footer a{color:#fff}
   function decide(v){try{localStorage.setItem('tg_consent',v)}catch(e){}cbox.hidden=true;if(v==='sim')loadPixel()}
   document.getElementById('ck-yes').onclick=function(){decide('sim')};document.getElementById('ck-no').onclick=function(){decide('nao')};
 
-  var estado=null, checkoutUrl=null, TOTAL=250;
+  var estado=null, checkoutUrl=null, TOTAL=250, LEAD=null;try{LEAD=JSON.parse(localStorage.getItem('tg_lead')||'null')}catch(e){}
   function eur(v){return String(v)+'€'}
   function pintarPrecos(es){if(!es)return;var t=Number(es.total),b=t-25;TOTAL=t;var m={mes:es.mensal+'€',total:t+'€',total2:t+',00€',base:b+'€',base2:b+',00€',dia:(Math.ceil(t/365*100)/100).toFixed(2).replace('.',',')+'€',socioativo:(Math.round(((t-25)*1.03+0.99)*100)/100).toFixed(2).replace('.',',')+'€',socio:(Math.round((t*1.03+0.99)*100)/100).toFixed(2).replace('.',',')+'€'};document.querySelectorAll('[data-p]').forEach(function(x){var v=m[x.getAttribute('data-p')];if(v)x.textContent=v})}
   function sid(){try{var s=localStorage.getItem('tg_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'');localStorage.setItem('tg_sid',s)}return s}catch(e){window.__sid=window.__sid||('s'+Date.now()+Math.random().toString(16).slice(2));return window.__sid}}
@@ -381,12 +396,14 @@ footer a{color:#fff}
     if(ms===0&&estado.fase!=='terminada')carregar()}
   function pintar(){var e=estado,es=e.escalao,rest=es?es.restantes:e.restantes,tot=es?es.vagas:e.vagas_total;pintarPrecos(es);var inf=document.getElementById('esc-info');if(inf){inf.textContent=es?(es.n>1?'O escalão anterior já fechou. ':'')+(e.proximo?'Depois destas '+es.vagas+' vagas, o preço sobe para '+e.proximo.mensal+'€/mês.':'Últimas vagas de fundador.'):'';if(e.reservadas_vip>0)inf.textContent+=' '+e.reservadas_vip+' vagas reservadas à Lista VIP até às 10:00 de segunda.';if(e.vip)inf.textContent='Acesso VIP ativo ✅ '+inf.textContent}document.querySelectorAll('.restam').forEach(function(x){x.textContent=rest});document.querySelectorAll('.total-vagas').forEach(function(x){x.textContent=tot});
     document.getElementById('bar').style.width=Math.round((tot-rest)/tot*100)+'%';
-    document.getElementById('ck-aberto').hidden=e.fase!=='aberta';document.getElementById('ck-antes').hidden=e.fase!=='antes'&&e.fase!=='pausa';var vt=document.getElementById('vip-top');if(vt)vt.hidden=e.fase!=='antes';var cr=document.querySelector('.hero .cta-row');if(cr)cr.hidden=e.fase==='antes';atualizarPartilha();document.getElementById('ck-fim').hidden=e.fase==='aberta'||e.fase==='antes'||e.fase==='pausa';
+    document.getElementById('ck-aberto').hidden=e.fase!=='aberta';document.getElementById('ck-antes').hidden=e.fase!=='antes'&&e.fase!=='pausa';var vt=document.getElementById('vip-top');if(vt){vt.hidden=!(e.fase==='antes'||(e.fase==='aberta'&&!temLead()));if(e.fase==='aberta'){vt.querySelector('.vip-t').textContent='Garante a tua vaga em 2 passos 👇';vt.querySelector('.vip-s').innerHTML='<strong>1.</strong> Deixa os teus dados. <strong>2.</strong> Paga em segurança por MB WAY ou Multibanco. Leva menos de 2 minutos.';vt.querySelector('button[type=submit]').textContent='Continuar para o pagamento'}}gate();var cr=document.querySelector('.hero .cta-row');if(cr)cr.hidden=e.fase==='antes';atualizarPartilha();document.getElementById('ck-fim').hidden=e.fase==='aberta'||e.fase==='antes'||e.fase==='pausa';
     if(e.fase==='pausa'){document.querySelectorAll('form.vipf').forEach(function(f){f.hidden=true});var pt=document.getElementById('ck-antes-txt'),es2=e.escalao;if(pt)pt.innerHTML='<strong>Esgotaram as vagas do escalão anterior.</strong> As próximas '+(es2?es2.vagas:'')+' vagas de fundador, a <strong>'+(es2?es2.mensal:'')+'€/mês</strong>, abrem às <strong>'+new Date(e.reabre_em).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})+'</strong>. Mantém esta página aberta.'}
     if(e.fase==='terminada'&&e.restantes<=0)document.getElementById('ck-fim-txt').textContent='Esgotado! As 500 vagas fundador foram todas. Obrigado a todos os fundadores.';
     document.getElementById('ck-titulo').textContent=e.fase==='pausa'?'Próximas vagas a abrir':e.fase==='antes'?'Entra primeiro na lista VIP':e.fase==='aberta'?'Garante já a tua vaga':'Campanha terminada';
     if(e.vip&&e.fase==='antes'){document.querySelectorAll('form.vipf').forEach(function(f){f.hidden=true});var at=document.getElementById('ck-antes-txt');if(at)at.innerHTML='Já estás na <strong>Lista VIP</strong> ✅ As vagas abrem para ti <strong>segunda-feira, 30 de novembro, às 00:00</strong>, dez horas antes do público. Guarda este link.'}
     checkoutUrl=e.checkout;atualizarBtn()}
+  function temLead(){return !!(LEAD||VT)}
+  function gate(){var g=document.getElementById('ck-gate'),p=document.getElementById('ck-pag');if(!g||!p)return;var t=temLead();g.hidden=t;p.hidden=!t;if(LEAD&&LEAD.email){var ce=document.getElementById('ck-email');if(ce&&!ce.value)ce.value=LEAD.email}}
   function carregar(){fetch(API+'?c='+C+(VT?'&v='+encodeURIComponent(VT):''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.vagas_total){estado=j;pintar();relogio()}}).catch(function(){})}
   carregar();setInterval(carregar,30000);setInterval(relogio,1000);
   var ok=document.getElementById('ck-ok'),btn=document.getElementById('ck-btn');
@@ -414,7 +431,7 @@ footer a{color:#fff}
   })();
   document.querySelectorAll('form.vipf').forEach(function(fm){fm.addEventListener('submit',function(f){f.preventDefault();var msg=fm.querySelector('.msg'),nome=fm.nome.value,tel=fm.telemovel.value,ind=fm.indicativo.value,em=(fm.email.value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){msg.className='msg err';msg.textContent='Confirma o teu email: é para lá que vai a confirmação da vaga.';return}if(!telValido(ind,tel)){msg.className='msg err';msg.textContent=ind==='+351'?'Confirma o número: um telemóvel português tem 9 dígitos e começa por 9.':'Confirma o número de telemóvel e o indicativo do país.';return}msg.className='msg';msg.textContent='A guardar…';
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:C,tipo:'lead',sessao:SID,utm:UTM,nome:nome,telemovel:tel,indicativo:ind,email:em,socio_atual:false,consentimento:fm.consent.checked,website:fm.website.value})})
-    .then(function(r){return r.json()}).then(function(j){if(j.ok){fb('Lead',{content_name:'Lista VIP'});ga('generate_lead',{lead_source:'lista_vip'});msg.className='msg ok';msg.textContent=j.atleta?'Estás na lista VIP ✅ Vimos que já tens conta THISGEN: não pagas no site. Às 00:00 de segunda enviamos-te um pedido MB WAY para o telemóvel.':'Estás na lista VIP ✅ Vais receber a confirmação no WhatsApp.';
+    .then(function(r){return r.json()}).then(function(j){if(j.ok&&estado&&estado.fase==='aberta'){fb('Lead',{content_name:'Checkout passo 1'});ga('generate_lead',{lead_source:'checkout_passo1'});if(j.atleta){msg.className='msg ok';msg.textContent='Já tens conta na THISGEN ✅ Não precisas de pagar aqui: registámos o teu pedido e enviamos-te um pedido MB WAY para o telemóvel da tua conta (tens 4 minutos para aprovar). Vais receber a confirmação no WhatsApp.';return}LEAD={email:em};try{localStorage.setItem('tg_lead',JSON.stringify(LEAD))}catch(x){}pintar();var gg=document.getElementById('garantir');if(gg)gg.scrollIntoView({behavior:'smooth'});return}if(j.ok){fb('Lead',{content_name:'Lista VIP'});ga('generate_lead',{lead_source:'lista_vip'});msg.className='msg ok';msg.textContent=j.atleta?'Estás na lista VIP ✅ Vimos que já tens conta THISGEN: não pagas no site. Às 00:00 de segunda enviamos-te um pedido MB WAY para o telemóvel.':'Estás na lista VIP ✅ Vais receber a confirmação no WhatsApp.';
       var ref=((nome.trim().split(/\s+/)[0]||'amigo').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase().slice(0,12)||'amigo')+String(tel).replace(/\D/g,'').slice(-3);
       var link='https://www.thisgen.net/cybermonday/?utm_source=amigo&utm_medium=whatsapp&utm_campaign='+ref;
       if(!fm.querySelector('.share')){var d=document.createElement('div');d.className='share';d.innerHTML='<p><strong>Traz um amigo 🤝</strong> Treinar acompanhado custa menos a começar. Envia-lhe o teu convite antes que as vagas acabem.</p><a class="btn" target="_blank" rel="noopener">Enviar convite no WhatsApp</a>';d.querySelector('a').href=waLink(link);fm.appendChild(d)}
