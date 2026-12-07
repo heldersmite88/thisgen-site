@@ -103,13 +103,14 @@ footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);
 </div>
 <script>
 (function(){
+  function sid(){try{var s=localStorage.getItem('tg_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('tg_sid',s)}return s}catch(e){return crypto.randomUUID?crypto.randomUUID():'s'+Date.now()}}
   var f=document.getElementById('fb'),m=document.getElementById('fbmsg');
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var t=f.texto.value.trim();
     if(t.length<3){m.className='msg err';m.textContent='Escreve um pouco mais, por favor.';return}
     var b=f.querySelector('button');b.disabled=true;m.className='msg';m.textContent='A enviar…';
-    fetch('https://api-hub.thisgen.net/functions/v1/campanha-publica',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:'cybermonday',tipo:'feedback',texto:t,website:f.website.value})})
+    fetch('https://api-hub.thisgen.net/functions/v1/campanha-publica',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:'cybermonday',tipo:'feedback',sessao:sid(),texto:t,website:f.website.value})})
       .then(function(r){return r.json()}).then(function(j){
         if(j&&j.ok){f.texto.value='';m.className='msg ok';m.textContent='Obrigado! O teu feedback chegou até nós.';}
         else{m.className='msg err';m.textContent=(j&&j.erro)||'Não foi possível enviar. Tenta de novo.';}
