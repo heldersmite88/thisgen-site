@@ -74,14 +74,14 @@
   </style>
   <div class="in">
     <div class="tx">
-      <div class="tags"><span class="tag">Novo · Cyber Monday</span><span class="st" id="cm-st">Abre segunda 30/11 às 00:00</span></div>
+      <div class="tags"><span class="tag">Pré-abertura</span><span class="st" id="cm-st">Preço de fundador por tempo limitado</span></div>
       <h2>THISGEN LOWCOST <span>24h</span></h2>
-      <p>Treina a qualquer hora por <strong>18,75€/mês</strong>, num pagamento único anual de 250€ (225€ + 25€ de seguro). Vagas de fundador limitadas.</p>
-      <div class="row"><a class="go" href="/cybermonday/?utm_source=site&amp;utm_medium=banner&amp;utm_campaign=cybermonday">Garantir a minha vaga</a><span class="sm">Abre na 2.ª quinzena de janeiro, junto à THISGEN Caíde de Rei</span></div>
+      <p>Treina a qualquer hora por <strong id="cm-mes">22,50€/mês</strong>, num pagamento único anual de <span id="cm-tot">295€</span> com seguro incluído. <span id="cm-prazo">Só até 31 de dezembro às 23:59.</span></p>
+      <div class="row"><a class="go" href="/preabertura/?utm_source=site&amp;utm_medium=banner&amp;utm_campaign=preabertura">Garantir preço de fundador</a><span class="sm">Abre na 2.ª quinzena de janeiro, junto à THISGEN Caíde de Rei</span></div>
     </div>
     <div class="ph"><img src="img/forca-700.jpg" alt="Atletas a treinar com barra" loading="lazy"><i>Imagem ilustrativa</i></div>
   </div>
-  <script>(function(){var el=document.getElementById('cm-st');if(Date.now()>=Date.parse('2026-11-30T00:00:00Z'))el.textContent=Date.now()<Date.parse('2026-12-09T00:00:00Z')?'Vagas abertas agora':'';if(Date.now()>=Date.parse('2026-12-09T00:00:00Z'))el.closest('.cm-banner').hidden=true})();</script>
+  <script>(function(){fetch('https://api-hub.thisgen.net/functions/v1/campanha-publica?c=cybermonday',{cache:'no-store'}).then(function(r){return r.json()}).then(function(e){var b=document.querySelector('.cm-banner');if(!e||e.fase==='terminada'||e.fase==='fechada'){if(b)b.hidden=true;return}var es=e.escalao;if(es){document.getElementById('cm-mes').textContent=es.mensal+'€/mês';document.getElementById('cm-tot').textContent=es.total+'€'}var p=document.getElementById('cm-prazo');if(p){if(e.fim&&!e.sem_prazo){var d=new Date(Date.parse(e.fim)-60000);p.textContent='Só até '+d.toLocaleDateString('pt-PT',{day:'numeric',month:'long',timeZone:'Europe/Lisbon'})+' às 23:59'+(e.proximo?'; depois sobe para '+e.proximo.mensal+'€/mês.':'.')}else p.textContent=''}}).catch(function(){})})();</script>
 </section>
 
 <main>
