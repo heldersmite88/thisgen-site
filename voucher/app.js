@@ -23,6 +23,9 @@ ${l.slice(0,3).map((x,i)=>`<text x="80" y="${690+i*30}" font-size="25" font-styl
 const dataUrl=async u=>{const b=await(await fetch(u)).blob();return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};
 async function png(v){const [logo,em]=await Promise.all([dataUrl(BASE+'logo.png'),dataUrl(BASE+'emblema.png')]);await document.fonts.ready;let css='';try{const t=await(await fetch('https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap')).text();for(const b of t.split('}')){if(!/U\+0000-00FF/.test(b))continue;const u=b.match(/url\(([^)]+)\)/)[1];css+=b.replace(u,await dataUrl(u))+'}'}}catch(e){}
  const s=cartao(v,{logo,em}).replace('<defs>','<style>'+css+'</style><defs>').replace('<svg ','<svg width="1600" height="900" ');const i=new Image(),u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));await new Promise((a,b)=>{i.onload=a;i.onerror=b;i.src=u});await new Promise(r=>setTimeout(r,150));const c=document.createElement('canvas');c.width=1600;c.height=900;c.getContext('2d').drawImage(i,0,0);return new Promise(r=>c.toBlob(r,'image/png'))}
+/* medicao propria: contagem anonima, sem cookies nem armazenamento */
+const SES=Math.random().toString(36).slice(2)+Date.now().toString(36),UTM=()=>Object.fromEntries([...Q].filter(([k])=>/^utm_|fbclid/.test(k)));
+const mede=(produto,evento)=>{if(PRE||BASE.includes('previa')||/bot|crawl|spider|preview|facebookexternalhit|WhatsApp\//i.test(navigator.userAgent))return;try{fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({evento,produto,sessao:SES,utm:UTM()})}).catch(()=>{})}catch(e){}};
 /* pagina de compra */
 async function compra(slug){const f=$('#f'),err=$('#err');
  try{P=await api('?produto='+slug+'&pre='+encodeURIComponent(PRE))}catch(e){f.hidden=true;$('#fechado').hidden=false;return}
@@ -31,8 +34,9 @@ async function compra(slug){const f=$('#f'),err=$('#err');
  const soc=()=>P.preco_socio&&f.socio_ativo&&f.socio_ativo.checked;
  const pinta=()=>{const t=soc()?P.total_socio:P.total,b=soc()?P.preco_socio:P.preco;$('#base').textContent=eur(b)+' + '+eur(t-b)+' de taxa de pagamento';$('#total').textContent=eur(t);if($('#ptel'))$('#ptel').hidden=!soc();$('#mbw').hidden=f.metodo.value!=='mbway';const c=$('#cart');if(c)c.innerHTML=cartao({tipo:P.tipo,para:f.para?.value||'',de:f.nome.value,mensagem:f.mensagem?.value,validade:P.validade})};
  f.addEventListener('input',pinta);pinta();
+ mede(slug,'visita');f.addEventListener('input',()=>mede(slug,'formulario'),{once:true});
  f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';const b=$('#ir');b.disabled=true;b.textContent='A preparar o pagamento…';
-  const d={produto:slug,pre:PRE,aceito:f.aceito.checked,socio_ativo:!!soc(),utm:Object.fromEntries([...Q].filter(([k])=>/^utm_|fbclid/.test(k)))};for(const k of['nome','email','telemovel','para','para_telemovel','mensagem','mbway','website'])if(f[k])d[k]=f[k].value;d.metodo=f.metodo.value;
+  const d={produto:slug,pre:PRE,aceito:f.aceito.checked,socio_ativo:!!soc(),utm:UTM()};for(const k of['nome','email','telemovel','para','para_telemovel','mensagem','mbway','website'])if(f[k])d[k]=f[k].value;d.metodo=f.metodo.value;
   try{const r=await api('',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});try{fbq('track','InitiateCheckout',{value:P.preco,currency:'EUR',content_name:slug})}catch(x){}
    location.href=BASE+'?c='+r.compra+(BASE.includes('previa')?'&t=1':'')}catch(x){err.textContent=x.message;b.disabled=false;b.textContent='Pagar agora'}})}
 /* pagina do voucher */
