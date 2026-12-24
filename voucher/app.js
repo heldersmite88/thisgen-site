@@ -35,7 +35,16 @@ async function compra(slug){const f=$('#f'),err=$('#err');
  const pinta=()=>{const t=soc()?P.total_socio:P.total,b=soc()?P.preco_socio:P.preco;$('#base').textContent=eur(b)+' + '+eur(t-b)+' de taxa de pagamento';$('#total').textContent=eur(t);if($('#ptel'))$('#ptel').hidden=!soc();$('#mbw').hidden=f.metodo.value!=='mbway';const c=$('#cart');if(c)c.innerHTML=cartao({tipo:P.tipo,para:f.para?.value||'',de:f.nome.value,mensagem:f.mensagem?.value,validade:P.validade})};
  f.addEventListener('input',pinta);pinta();
  mede(slug,'visita');f.addEventListener('input',()=>mede(slug,'formulario'),{once:true});
- f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';const b=$('#ir');b.disabled=true;b.textContent='A preparar o pagamento…';
+ /* passo 1: guarda o contacto antes do pagamento (so nas paginas com #p1) */
+ const p1=$('#p1'),p2=$('#p2'),TS=$('#seg')&&$('#seg').textContent;
+ const passo1=async()=>{const s=$('#seg');err.textContent='';if(f.nome.value.trim().length<3){err.textContent='Indica o nome (mínimo 3 letras).';f.nome.focus();return}
+  if(!/^(\+?351|00351)?9\d{8}$/.test(f.telemovel.value.replace(/[\s.-]/g,''))){err.textContent='Indica um telemóvel português válido (9 dígitos).';f.telemovel.focus();return}
+  s.disabled=true;s.textContent='Um momento…';
+  /* se a gravacao falhar, a venda continua */
+  if(!PRE)try{await Promise.race([fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:'lead',produto:slug,sessao:SES,utm:UTM(),nome:f.nome.value,telemovel:f.telemovel.value,treina:f.treina?.value||'',novidades:f.novidades.checked,website:f.website.value})}),new Promise(r=>setTimeout(r,4000))])}catch(x){}
+  s.disabled=false;s.textContent=TS;$('#quem').textContent=f.nome.value.trim()+' · '+f.telemovel.value.trim();p1.hidden=true;p2.hidden=false;(p2.querySelector('input[type=text],input[type=email]')||f.email).focus()};
+ if(p1){$('#seg').onclick=passo1;$('#volta').onclick=()=>{err.textContent='';p2.hidden=true;p1.hidden=false;f.nome.focus()}}
+ f.addEventListener('submit',async e=>{e.preventDefault();if(p1&&!p1.hidden)return passo1();err.textContent='';const b=$('#ir');b.disabled=true;b.textContent='A preparar o pagamento…';
   const d={produto:slug,pre:PRE,aceito:f.aceito.checked,socio_ativo:!!soc(),utm:UTM()};for(const k of['nome','email','telemovel','para','para_telemovel','mensagem','mbway','website'])if(f[k])d[k]=f[k].value;d.metodo=f.metodo.value;
   try{const r=await api('',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});try{fbq('track','InitiateCheckout',{value:P.preco,currency:'EUR',content_name:slug})}catch(x){}
    location.href=BASE+'?c='+r.compra+(BASE.includes('previa')?'&t=1':'')}catch(x){err.textContent=x.message;b.disabled=false;b.textContent='Pagar agora'}})}
