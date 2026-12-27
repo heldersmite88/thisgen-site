@@ -31,6 +31,9 @@ async function compra(slug){const f=$('#f'),err=$('#err');
  try{P=await api('?produto='+slug+'&pre='+encodeURIComponent(PRE))}catch(e){f.hidden=true;$('#fechado').hidden=false;return}
  if(!P.aberto){f.hidden=true;$('#fechado').hidden=false;return}
  const E0=v=>eur(v).replace(',00',''),VP={preco:E0(P.preco),preco_socio:P.preco_socio&&E0(P.preco_socio),mensal:P.mensal&&P.mensal+'€'};document.querySelectorAll('[data-p]').forEach(e=>{if(VP[e.dataset.p])e.textContent=VP[e.dataset.p]});
+ /* promocao com hora marcada: o Hub diz se esta ativa; a pagina so mostra */
+ document.querySelectorAll('[data-promo]').forEach(e=>e.hidden=!P.promo);document.querySelectorAll('[data-sem-promo]').forEach(e=>e.hidden=!!P.promo);
+ if(P.promo){document.querySelectorAll('[data-de]').forEach(e=>e.textContent=E0(P.promo.de));const ct=$('#conta'),fim=Date.parse(P.promo.ate);if(ct){const tk=()=>{const s=Math.floor((fim-Date.now())/1000);if(s<=0){if(!PRE)location.reload();return}const h=Math.floor(s/3600);ct.textContent=h+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'min '+String(s%60).padStart(2,'0')+'s';setTimeout(tk,1000)};tk()}}
  /* oferta: sem seguro; para o proprio: com seguro */
  const mim=()=>f.destino&&f.destino.value==='mim',soc=()=>P.preco_socio&&f.destino&&!mim();
  const pinta=()=>{const t=soc()?P.total_socio:P.total,b=soc()?P.preco_socio:P.preco;$('#base').textContent=eur(b)+' + '+eur(t-b)+' de taxa de pagamento';$('#total').textContent=eur(t);if(f.destino){const m=mim();$('#so').hidden=m;$('#dm').hidden=!m;$('#pg').textContent=E0(b);$('#pt').textContent=m?'12 meses de acesso + seguro anual incluído':'12 meses de acesso, 24 horas por dia';$('#ps').textContent=m?'O valor inclui os 25€ do seguro anual.':'O seguro anual (25€) não está incluído: quem recebe paga-o na ativação, se ainda não o tiver.'}$('#mbw').hidden=f.metodo.value!=='mbway';const c=$('#cart');if(c)c.innerHTML=cartao({tipo:P.tipo,para:mim()?f.nome.value:f.para?.value||'',de:f.nome.value,mensagem:mim()?'':f.mensagem?.value,validade:P.validade})};
@@ -46,7 +49,7 @@ async function compra(slug){const f=$('#f'),err=$('#err');
   s.disabled=false;s.textContent=TS;$('#quem').textContent=f.nome.value.trim()+' · '+f.telemovel.value.trim();p1.hidden=true;p2.hidden=false;([...p2.querySelectorAll('input[type=text],input[type=email]')].find(x=>x.offsetParent&&!x.classList.contains('hp'))||f.email).focus()};
  if(p1){$('#seg').onclick=passo1;$('#volta').onclick=()=>{err.textContent='';p2.hidden=true;p1.hidden=false;f.nome.focus()}}
  f.addEventListener('submit',async e=>{e.preventDefault();if(p1&&!p1.hidden)return passo1();err.textContent='';const b=$('#ir');b.disabled=true;b.textContent='A preparar o pagamento…';
-  const d={produto:slug,pre:PRE,aceito:f.aceito.checked,para_mim:f.destino?!!mim():undefined,utm:UTM()};for(const k of['nome','email','telemovel','para','para_telemovel','mensagem','mbway','website'])if(f[k])d[k]=f[k].value;d.metodo=f.metodo.value;if(mim()){d.para=d.nome;delete d.mensagem}
+  const d={produto:slug,pre:PRE,aceito:f.aceito.checked,para_mim:f.destino?!!mim():undefined,utm:UTM()};for(const k of['nome','email','telemovel','para','para_telemovel','mensagem','mbway','website'])if(f[k])d[k]=f[k].value;d.metodo=f.metodo.value;d.base=soc()?P.preco_socio:P.preco;if(mim()){d.para=d.nome;delete d.mensagem}
   try{const r=await api('',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});try{fbq('track','InitiateCheckout',{value:soc()?P.preco_socio:P.preco,currency:'EUR',content_name:slug})}catch(x){}
    location.href=BASE+'?c='+r.compra+(BASE.includes('previa')?'&t=1':'')}catch(x){err.textContent=x.message;b.disabled=false;b.textContent='Pagar agora'}})}
 /* pagina do voucher */
