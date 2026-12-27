@@ -32,7 +32,7 @@ async function compra(slug){const f=$('#f'),err=$('#err');
  if(!P.aberto){f.hidden=true;$('#fechado').hidden=false;return}
  const E0=v=>eur(v).replace(',00',''),VP={preco:E0(P.preco),preco_socio:P.preco_socio&&E0(P.preco_socio),mensal:P.mensal&&P.mensal+'€'};document.querySelectorAll('[data-p]').forEach(e=>{if(VP[e.dataset.p])e.textContent=VP[e.dataset.p]});
  /* promocao com hora marcada: o Hub diz se esta ativa; a pagina so mostra */
- document.querySelectorAll('[data-promo]').forEach(e=>e.hidden=!P.promo);document.querySelectorAll('[data-sem-promo]').forEach(e=>e.hidden=!!P.promo);
+ document.querySelectorAll('[data-promo]').forEach(e=>e.hidden=!P.promo);document.querySelectorAll('[data-sem-promo]').forEach(e=>e.hidden=!!P.promo||P.credito===false);document.querySelectorAll('[data-credito]').forEach(e=>e.hidden=P.credito===false);
  if(P.promo){document.querySelectorAll('[data-de]').forEach(e=>e.textContent=E0(P.promo.de));const ct=$('#conta'),fim=Date.parse(P.promo.ate);if(ct){const tk=()=>{const s=Math.floor((fim-Date.now())/1000);if(s<=0){if(!PRE)location.reload();return}const h=Math.floor(s/3600);ct.textContent=h+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'min '+String(s%60).padStart(2,'0')+'s';setTimeout(tk,1000)};tk()}}
  /* oferta: sem seguro; para o proprio: com seguro */
  const mim=()=>f.destino&&f.destino.value==='mim',soc=()=>P.preco_socio&&f.destino&&!mim();
